@@ -1,0 +1,50 @@
+{
+  "name": "jarvis",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "Voice-first Iron Man-style AI desktop assistant — Electron HUD, OpenAI, offline hey jarvis wake word, tools & memory",
+  "main": "out/main/index.js",
+  "author": "George Arabatzis",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "dev:clean": "pkill -f 'Jarvis/node_modules/electron' 2>/dev/null || true; electron-vite dev",
+    "start": "electron-vite preview",
+    "build": "electron-vite build",
+    "build:mac": "electron-vite build && electron-builder --mac --config",
+    "build:win": "electron-vite build && electron-builder --win --config",
+    "lint": "eslint . --ext .ts,.tsx && tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.2.0",
+    "@picovoice/pvrecorder-node": "^1.2.8",
+    "better-sqlite3": "^12.10.0",
+    "dotenv": "^17.4.2",
+    "electron-store": "^10.0.0",
+    "msedge-tts": "^2.0.5",
+    "onnxruntime-node": "1.26.0",
+    "openai": "^6.38.0"
+  },
+  "overrides": {
+    "onnxruntime-node": "1.26.0",
+    "onnxruntime-common": "1.26.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "autoprefixer": "^10.4.20",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.0",
+    "electron-vite": "^2.3.0",
+    "postcss": "^8.4.49",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^3.4.14",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10"
+  }
+}

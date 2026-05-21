@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    overflow: hidden;
+  }
+
+  /* Custom thin scrollbar for the conversation area. */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(34, 211, 238, 0.25);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(34, 211, 238, 0.45);
+  }
+
+  /* The text input is the only element where the user should be able to
+   * select / interact with text via the OS. */
+  input,
+  textarea {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+}
+
+@layer components {
+  .overlay-shell {
+    @apply h-full w-full rounded-2xl border border-jarvis-border/80 bg-jarvis-bg/[0.92] backdrop-blur-xl;
+    box-shadow:
+      0 24px 60px -20px rgba(0, 0, 0, 0.7),
+      0 2px 0 rgba(255, 255, 255, 0.04) inset,
+      0 0 0 1px rgba(99, 102, 241, 0.08) inset;
+  }
+
+  /* HUD shell — used when the overlay is in fullscreen mode. The window's
+     background is transparent, so we paint a deep navy backdrop with a
+     subtle radial vignette + faint grid here in CSS rather than via a
+     wrapped component. */
+  .hud-backdrop {
+    background:
+      radial-gradient(
+        ellipse 60% 60% at 50% 50%,
+        rgba(8, 24, 48, 0.55) 0%,
+        rgba(2, 9, 23, 0.85) 60%,
+        rgba(2, 9, 23, 0.95) 100%
+      ),
+      linear-gradient(180deg, rgba(2, 9, 23, 0.6), rgba(2, 9, 23, 0.85));
+    backdrop-filter: blur(24px) saturate(1.4);
+    -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  }
+
+  .hud-grid {
+    background-image:
+      linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .hud-corner-bracket {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: rgba(56, 189, 248, 0.75);
+  }
+
+  .drag-region {
+    -webkit-app-region: drag;
+  }
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+}
+
+@layer utilities {
+  @keyframes orb-spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes orb-spin-reverse {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(-360deg);
+    }
+  }
+  @keyframes hud-flicker {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    52% {
+      opacity: 0.92;
+    }
+    54% {
+      opacity: 1;
+    }
+  }
+  .animate-hud-flicker {
+    animation: hud-flicker 6s ease-in-out infinite;
+  }
+}

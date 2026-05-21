@@ -1,0 +1,64 @@
+# Dependencies
+node_modules/
+
+# Build output
+out/
+dist/
+release/
+*.tsbuildinfo
+
+# Vite / tooling caches
+.cache/
+.vite/
+*.local
+
+# Environment and secrets — never commit real keys
+.env
+.env.*
+!.env.example
+
+# API keys, credentials, certs (defensive)
+*.pem
+*.key
+*.p12
+credentials.json
+credentials*.json
+service-account*.json
+**/secrets/
+**/secrets.json
+
+# Local databases and app data
+*.sqlite
+*.sqlite3
+*.db
+jarvis.db
+
+# Wake-word model cache (downloaded at runtime to userData)
+wake-models/
+
+# Logs and OS junk
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+Screenshot*.png
+
+.DS_Store
+Thumbs.db
+
+# IDE (optional shared settings allowed)
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Test / coverage
+coverage/
+.nyc_output/
+
+# Electron-builder artifacts
+*.dmg
+*.zip
+*.blockmap
+builder-debug.yml
+builder-effective-config.yaml
